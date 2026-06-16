@@ -1,0 +1,56 @@
+{
+  "name": "tax-search-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for real-time search of official Chinese tax policies and regulations",
+  "type": "module",
+  "main": "./dist/server.js",
+  "bin": {
+    "tax-search-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/server.js",
+    "./stdio": "./dist/stdio.js",
+    "./http": "./dist/http.js",
+    "./sse": "./dist/sse.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.14.1"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "dev:stdio": "tsx src/stdio.ts",
+    "dev:http": "tsx src/http.ts",
+    "dev:sse": "tsx src/sse.ts",
+    "start": "node dist/cli.js",
+    "start:stdio": "node dist/cli.js stdio",
+    "start:http": "node dist/cli.js http",
+    "start:sse": "node dist/cli.js sse",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "tax",
+    "policy",
+    "typescript"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "cheerio": "^1.1.2",
+    "express": "^4.21.2",
+    "iconv-lite": "^0.7.0",
+    "p-limit": "^7.2.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.8.3"
+  }
+}
